@@ -16,12 +16,14 @@ import os
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 import pygame
 
+source_dir = os.path.dirname(os.path.abspath(__file__))
 
 balance = 100
 spin_cost = 10
-spin = r"C:\Users\Sumit Roy\OneDrive\Documents\Amit Folder\VSC\Programs\Games\Gambling777\slot machine spin sound.mp3"
-spinover = r"C:\Users\Sumit Roy\OneDrive\Documents\Amit Folder\VSC\Programs\Games\Gambling777\winsound.mp3"
-high = r"C:\Users\Sumit Roy\OneDrive\Documents\Amit Folder\VSC\Programs\Games\Gambling777\W.mp3"
+spin = os.path.join(source_dir, "sounds", "slot machine spin sound.mp3")
+spinover = os.path.join(source_dir, "sounds", "winsound.mp3")
+high = os.path.join(source_dir, "sounds", "W.mp3")
+highscore_file = os.path.join(source_dir, "highscore.txt")
 
 pygame.mixer.init()
 
@@ -140,7 +142,7 @@ time.sleep(1)
 
 #highscorer
 try:
-    with open("highscore.txt", "r") as file:
+    with open(highscore_file, "r") as file:
         highscore = int(file.read())
 except FileNotFoundError:
     highscore = 0
@@ -150,7 +152,7 @@ score = balance
 if score > highscore:
     highscore = score
 
-    with open("highscore.txt", "w") as file:
+    with open(highscore_file, "w") as file:
         file.write(str(highscore))
 
     print("NEW HIGH SCORE!")
@@ -165,8 +167,8 @@ else:
 
     #reset high
     print("Is the High Score TOO High For you? No worries, wanna reset highscore? Press y/Y, else anything ")
-    if input() == ("y" or "Y") :
-              with open("highscore.txt", "w") as file :
+    if input().lower() == ("y") :
+              with open(highscore_file, "w") as file :
                     file.write("0")
               print("High Score has been RESET")
     print("Fuck Luck, Adios")
